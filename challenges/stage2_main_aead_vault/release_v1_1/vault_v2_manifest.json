@@ -1,19 +1,21 @@
 {
   "schema": "warpbit_vault_v2_manifest",
   "version": 2,
+  "key_scheme": "direct_v2",
+  "envelope_version": 3,
   "mode": "vault_v2_aead",
-  "security_note": "AEAD ChaCha20-Poly1305 provides static confidentiality and integrity.",
-  "model_id": "warpbit-challenge-v21",
-  "bundle_id_hex": "6a0ebd976b04b25c7ae304c6646b7d5f",
-  "salt_hex": "9006fb27ce1ab75357ed5eee557b0716",
+  "security_note": "STREAM+CTX ChaCha20-Poly1305 provides static confidentiality, integrity, and CMT-4 key commitment.",
+  "model_id": "warpbit-challenge-v30",
+  "bundle_id_hex": "6d9811e1adf74e93d5c6d602f7b1a644",
+  "salt_hex": "ff4ec98d5e8962c5c0a3e70325b56b37",
   "kdf": {
     "alg": "raw_session_hkdf",
     "n": 0,
     "r": 0,
     "p": 0
   },
-  "key_commitment_hmac_sha256": "aa509d1107cca07eee4e53180e79f9d8ead895bcd6b7d2fa6fa929f4b14c1a1a",
-  "aead": "ChaCha20-Poly1305",
+  "key_commitment_hmac_sha256": "9c552d3bd4cf268e76b659efd0e625b6ff1edf8c66c712f94d5d0b2edaf43526",
+  "aead": "ChaCha20-Poly1305-STREAM-CTX",
   "chunk_bytes": 4194304,
   "files": {
     "config.json": {
@@ -21,17 +23,17 @@
       "size": 209
     },
     "warpbit_v6_meta.json": {
-      "sha256": "0f53cfa61c7ee8250ed3f9fdc92b6e9d475a0fd4a7352ca9e13b03cec4d0949d",
+      "sha256": "aba0261c9abf27801a47476ac2b397adcfce1949a6b925124cc82623c5b25229",
       "size": 122
     },
     "layers/layer_00.wbv2": {
-      "sha256": "0137d2fde0c588ef350bf3d4f50496127aee8cf12ec3d947a3ed19e1d0f58977",
-      "size": 10711
+      "sha256": "8bb37f08da04616c97077e273ae3c97dc71494f8c0536de99d140be5f536944b",
+      "size": 10753
     },
     "layers/layer_01.wbv2": {
-      "sha256": "744c4ed812796137aab99a8f46312e8d3e7bb8a8edf12fc78aeaf0e108e6a82e",
-      "size": 10684
+      "sha256": "e52d52fe9695b7011c513d1388c7ab3e1988af7faa70a24370c1602999afaf8e",
+      "size": 10720
     }
   },
-  "bundle_mac_hmac_sha256": "622938dbc4fa70806f53b65008c17e2b1d10ed61c1662f9f6c475a4b545eef76"
+  "bundle_mac_hmac_sha256": "522addd020dfc737313fbf07c972b584028a8f60f581a3a1668d028f8ee64195"
 }

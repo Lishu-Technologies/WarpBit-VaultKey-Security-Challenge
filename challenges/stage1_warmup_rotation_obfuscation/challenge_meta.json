@@ -9,5 +9,5 @@
   "block_size": 128,
   "rotation_formula": "W_rot = W_ft @ (diag(s) @ H_128), where s[i] = -1 if ((masks[i>>5] >> (i&31)) & 1) else +1",
   "flag_format": "FLAG{warpbit_warmup_<32_lowercase_hex_of_struct.pack('<4I', m0, m1, m2, m3)>}",
-  "flag_sha256": "03ef3f6f0488799255a7775045d96c66b96e29978f9119b098ea320a737a0d7b"
+  "flag_sha256": "0e979850ae9e1102856e9fa759308dfcf35e53fd7ca0323bec1fe8b9618de006"
 }

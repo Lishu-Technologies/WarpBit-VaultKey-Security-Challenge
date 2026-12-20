@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "warpbit-vaultkey-v2"
-version = "2.1.0"
-description = "WarpBit VaultKey v2.1 — Open White-Box Cryptographic Model Envelope & Security Challenge"
+name = "warpbit-vaultkey"
+version = "3.0.0"
+description = "WarpBit VaultKey v3.0 — STREAM+CTX (CMT-4) AEAD Model Envelope, Optional DEK/KEK Rotation & Open Security Challenge"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

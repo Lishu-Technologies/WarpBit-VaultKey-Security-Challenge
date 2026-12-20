@@ -1,0 +1,5 @@
+{
+  "rotation": "rand_sign_h128_keyed_v2",
+  "lm_head_rotation": "rand_sign_h128_keyed_v2",
+  "vault_version": "3.0"
+}

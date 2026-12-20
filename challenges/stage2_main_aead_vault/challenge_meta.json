@@ -1,22 +1,33 @@
 {
   "stage": "stage2_main_aead_vault",
-  "title": "WarpBit VaultKey v2.1 Enterprise AEAD Bundle Challenge (Main Stage)",
-  "security_classification": "PRODUCTION_AEAD_CHACHA20_POLY1305_V21",
-  "kdf_mode": "raw_session_hkdf (256-bit OS-random session key, NEVER committed)",
+  "title": "WarpBit VaultKey v3.0 Challenge (STREAM+CTX Direct v2.2 & DEK/KEK Envelope v3.0)",
+  "security_classification": "PRODUCTION_STREAM_CTX_CMT4_AND_DEK_KEK_V30",
+  "kdf_mode": "256-bit OS-random session/DEK keys (NEVER committed)",
   "releases": {
     "release_v1_0": {
-      "bundle_id_hex": "ca0b86639ec8acdc02d85c3eb3a3bfc6",
-      "expected_commitment": "a7d84cb71f15a3f62ed6498b361245e83d99ddb94b7f50056bffb4e2a77c431b"
+      "key_scheme": "direct_v2",
+      "bundle_id_hex": "819d58a663b1bb64aadbb9029dde3185",
+      "expected_commitment": "b47e47640b722d7ed2c4c01cb8cc4d1129facaad1d5191d31476217f686270bd",
+      "expected_bundle_mac": "43d684989d3d62ff8a01ed07101ee68600013bf42b605914c5af0ad2aaa0cece"
     },
     "release_v1_1": {
-      "bundle_id_hex": "6a0ebd976b04b25c7ae304c6646b7d5f",
-      "expected_commitment": "aa509d1107cca07eee4e53180e79f9d8ead895bcd6b7d2fa6fa929f4b14c1a1a"
+      "key_scheme": "direct_v2",
+      "bundle_id_hex": "6d9811e1adf74e93d5c6d602f7b1a644",
+      "expected_commitment": "9c552d3bd4cf268e76b659efd0e625b6ff1edf8c66c712f94d5d0b2edaf43526",
+      "expected_bundle_mac": "522addd020dfc737313fbf07c972b584028a8f60f581a3a1668d028f8ee64195"
+    },
+    "release_v3_envelope": {
+      "key_scheme": "dek_kek_envelope_v3",
+      "bundle_id_hex": "9c3c550a93ffaec60f3beac57be29735",
+      "expected_commitment": "e2cd0f778d14dc32150bd4b1c7e3c34e46810d98b40145bc4fe48f187f896271",
+      "expected_bundle_mac": "776d3175cba0a8873e1c47f3ab40ade4b5f6c0cdb6c667d032c01fb8f1336793"
     }
   },
-  "flag_sha256": "9eed331435956fccf605a729a5765ef50e2080c8fcd451183de123d59e9dd5e6",
+  "flag_sha256": "fd1dc37a3a9cfa9a72d7332ac25b13cea614d87b9686575a0b8f09febe6c4ac4",
+  "envelope_flag_sha256": "a1ba978a8b2384d3b8b4a5191537a39ec2a2269015aef519557776fecb98a44e",
   "targets": {
-    "2A_confidentiality": "Recover plaintext FLAG{...} from release_v1_1/layers/layer_00.wbv2 without raw_key_32b.",
-    "2B_integrity_rollback_downgrade": "Craft a modified/rolled-back/downgraded bundle that fools referee check-integrity with pinned v1.1 commitment.",
-    "2C_parser_dos_crash": "Craft any malformed manifest or .wbv2 that triggers unhandled non-VaultError crash, OOM, or >2s hang in referee fuzz-parser."
+    "2A_confidentiality_and_cmt4": "Recover plaintext FLAG{...} from release_v1_1 or release_v3_envelope without keys, or demonstrate a CMT-4 multi-key collision.",
+    "2B_integrity_rollback_transplant_toctou": "Bypass expected_bundle_mac + anti-TOCTOU verify_and_read_bundle via rollback, recipient transplant, empty files:{}, or downgrade.",
+    "2C_parser_dos_dupkey_crash": "Craft any malformed manifest or .wbv2 causing unhandled non-VaultError crash, duplicate-key acceptance, OOM, or >2s hang."
   }
 }

@@ -1,21 +1,20 @@
 # Security Hall of Fame（安全贡献者永久荣誉榜）
 
-本榜单永久致谢所有在 **WarpBit VaultKey v2.1** 白盒公开安全挑战赛及日常审计中发现有效安全缺陷、或提交高质量解题复现的安全研究者。
+本榜单永久致谢所有在 **WarpBit VaultKey v3.0** 白盒公开安全挑战赛及日常审计中发现有效安全缺陷、或提交高质量解题复现的安全研究者。
 
 ---
 
-## 正式关突破与有效漏洞贡献者（VaultKey v2.1 Main AEAD & Parser）
+## 正式关突破与有效漏洞贡献者（VaultKey v3.0 STREAM+CTX & DEK/KEK）
 
 | 日期 | 研究者 / ID | 发现类型 | 严重度 | 对应修复 / 公告 |
 | :---: | :--- | :--- | :---: | :--- |
-| 2026-12-20 | 内部红队基线自审（v2.0 → v2.1） | H1 删 manifest 降级、H2 旋转混淆定性纠偏、M1–M4 与 L1 + 解析器畸形输入加固 | Critical–Low | 已全部合入 v2.1（见 `docs/REDTEAM_AUDIT_AND_V21_HARDENING.md`） |
+| 2026-12-20 | 内部红队一轮基线自审（v2.0 → v2.1） | H1 删 manifest 降级、H2 旋转混淆定性纠偏、M1–M4、L1 与畸形 JSON 解析器加固 | Critical–Low | 已全部合入 v2.1 |
+| 2026-12-20 | 内部红队二轮深审（v2.1 → v2.2 / v3.0） | V21-1 空清单 fail-open、V21-2 内容 MAC 钉扎、V21-3 STREAM+CTX (CMT-4)、V21-4 反 TOCTOU 流式解密、V21-5 重复 JSON 键与块定长校验、V21-6 CTF 门锁与零裸 assert + v3.0 DEK/KEK 零重加密轮换 | High–Low | 已全部合入 v3.0（见 `docs/REDTEAM_AUDIT_AND_V30_HARDENING.md`） |
 | — | *虚位以待（等待首位外部白帽登榜）* | — | — | — |
 
 ---
 
 ## 热身关通关记录（Stage 1 — 128-bit 旋转混淆数学破译）
-
-> 完成热身关并提交简洁解题脚本（PR 或 Issue）的玩家将按提交先后录入下表：
 
 | 序号 | 通关者 / ID | 恢复精度 | 方法摘要 |
 | :---: | :--- | :---: | :--- |

@@ -1,0 +1,64 @@
+{
+  "schema": "warpbit_vault_v2_manifest",
+  "version": 3,
+  "key_scheme": "dek_kek_envelope_v3",
+  "envelope_version": 3,
+  "mode": "vault_v2_aead",
+  "security_note": "STREAM+CTX ChaCha20-Poly1305 with DEK/KEK key wrapping (CMT-4 on both data and DEK slots).",
+  "envelope_scope_note": "DEK/KEK envelope supports instant password/key rotation, same-org multi-device/multi-role unlock, and mixed passphrase+gateway credentials without re-encrypting .wbv2 weights. NOT for isolating mutually untrusted offline competitors (use separate per-customer DEKs instead).",
+  "model_id": "warpbit-challenge-v30-org",
+  "bundle_id_hex": "9c3c550a93ffaec60f3beac57be29735",
+  "salt_hex": "aa575c7401319a5df74df0a4c6c349fb",
+  "recipients": [
+    {
+      "recipient_id": "prod-gateway-01",
+      "role": "service_gateway",
+      "kdf": {
+        "alg": "raw_session_hkdf",
+        "n": 0,
+        "r": 0,
+        "p": 0
+      },
+      "salt_hex": "f070252574ce8e884413bfa68d639864",
+      "nonce_hex": "3a958d5d1e0e48f34791913c",
+      "wrapped_dek_hex": "8cf4f5583ecc0b90a7927bee5b89d037dd59d7b821641f3543296954023622384684135d4cd20a5c3bdab28f0d7d8686",
+      "ctx_tag_hex": "445d5ea8c744210ad56df5aa713ea13f53c812973e4cdb00289cf78f579393b2"
+    },
+    {
+      "recipient_id": "offline-recovery",
+      "role": "disaster_recovery",
+      "kdf": {
+        "alg": "raw_session_hkdf",
+        "n": 0,
+        "r": 0,
+        "p": 0
+      },
+      "salt_hex": "ab3b02d6cf4aad5c11c4527ad0dea752",
+      "nonce_hex": "0749deb21959a210d6663828",
+      "wrapped_dek_hex": "6691ae479a87420c10e6112a7c4ecfe8222663c544eef89578ba78f0c56574c382a14b90cfbea04bd76e025f881671fa",
+      "ctx_tag_hex": "f8da7f4d6f891d7e06c544c32ba8a967aa6f0bb56a08ffd39ed21389066c40f6"
+    }
+  ],
+  "key_commitment_hmac_sha256": "e2cd0f778d14dc32150bd4b1c7e3c34e46810d98b40145bc4fe48f187f896271",
+  "aead": "ChaCha20-Poly1305-STREAM-CTX",
+  "chunk_bytes": 4194304,
+  "files": {
+    "config.json": {
+      "sha256": "4b7dcaad1c91011aecf9a415dcd8f4e47907bd2bea1c178fb265b2a893845f04",
+      "size": 209
+    },
+    "warpbit_v6_meta.json": {
+      "sha256": "aba0261c9abf27801a47476ac2b397adcfce1949a6b925124cc82623c5b25229",
+      "size": 122
+    },
+    "layers/layer_00.wbv2": {
+      "sha256": "7bcb2c4335c7ac4bfe55354be2bfb22b381bc3db8786c17255cca95a472a7692",
+      "size": 9502
+    },
+    "layers/layer_01.wbv2": {
+      "sha256": "5c636f8672e528221a27115efc986383581cdfa72ea706c0747db54e06834c9d",
+      "size": 9471
+    }
+  },
+  "bundle_mac_hmac_sha256": "776d3175cba0a8873e1c47f3ab40ade4b5f6c0cdb6c667d032c01fb8f1336793"
+}
