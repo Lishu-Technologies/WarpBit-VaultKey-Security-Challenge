@@ -59,6 +59,13 @@ pip install -e ".[dev]"
   - **2B 整包防篡改 / 跨版本回滚 / 信封槽移植 / 删清单降级**：在不知道密钥的前提下，诱导启用 `expected_bundle_mac` + `verify_and_read_bundle()` 的裁判静默加载被修改、回滚、移植或降级的内容；
   - **2C 解析器 DoS / 重复键差分 / 未捕获崩溃**：构造任意畸形 `vault_v2_manifest.json` 或 `.wbv2` 使 `python scripts/referee.py fuzz-parser --dir <your_dir>` 报 `STAGE-2C WIN`。
 
+### 加分实机靶场（Bonus · 真实大模型密文：`Qwen2.5-1.5B-Instruct`，`0.864 GiB`，30 个 `.wbv2` 文件）
+除了仓库自带的轻量靶包，我们还在魔搭与 HuggingFace 模型广场同步发布了一套 **真实可运行的 28 层全模型密文靶标**（`WarpBit H4 4.125 b/w` + 锥形去中心零拷贝词表 + **VaultKey v3.0 DEK/KEK STREAM+CTX**；授权解锁后 RTX 3060 实测 **`216.4 tok/s`**）：
+- **魔搭模型广场（国内极速）**：[`jugan96/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge`](https://modelscope.cn/models/jugan96/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge) · **魔搭数据集公示**：[`jugan96/WarpBit-VaultKey-Security-Challenge`](https://modelscope.cn/datasets/jugan96/WarpBit-VaultKey-Security-Challenge)
+- **HuggingFace 模型广场**：[`Jugan1996/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge`](https://huggingface.co/Jugan1996/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge) · **HF 数据集镜像**：[`Jugan1996/WarpBit-VaultKey-Security-Challenge`](https://huggingface.co/datasets/Jugan1996/WarpBit-VaultKey-Security-Challenge)
+- **Bonus Flag SHA-256**（藏于 `layers/layer_00.wbv2::secret.bonus_challenge_flag_utf8`）：`9f2616105acee3c9a9d4473e43e473b9e78b6e7e7fe459367ce61b972516d9df`
+- **整包 `bundle_mac_hmac_sha256` 钉扎值**：`251797ef9cdb98819afc9421ce80c851a406c3fb9e2a33e96b5d79d3b8c86dee`
+
 ---
 
 ## 四、一键运行全量红队安全与模糊测试

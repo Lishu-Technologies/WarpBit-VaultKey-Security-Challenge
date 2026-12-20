@@ -60,6 +60,13 @@ pip install -e ".[dev]"
   - **2B Whole-Bundle Forgery / Cross-Version Rollback / Slot Transplant / Manifest-Deletion Downgrade**: Without knowing the key, trick the referee (using `expected_bundle_mac` + `verify_and_read_bundle()`) into silently accepting modified, rolled-back, transplanted, or downgraded data.
   - **2C Parser DoS / Duplicate-Key Differential / Uncaught Crash**: Craft any malformed `vault_v2_manifest.json` or `.wbv2` file that causes `python scripts/referee.py fuzz-parser --dir <your_dir>` to report `STAGE-2C WIN`.
 
+### Bonus Live Encrypted Model Target (`Qwen2.5-1.5B-Instruct`, `0.864 GiB`, 30 `.wbv2` Files)
+Want to audit a **real, full-model 28-layer quantized LLM** (`WarpBit H4 4.125 b/w` + Cone-Decentered Zero-Copy Q4 Embeddings, verified at **`216.4 tok/s`** on RTX 3060 when unlocked) encrypted with **VaultKey v3.0 DEK/KEK STREAM+CTX**?
+- **HuggingFace Model**: [`Jugan1996/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge`](https://huggingface.co/Jugan1996/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge) · **HF Dataset Mirror**: [`Jugan1996/WarpBit-VaultKey-Security-Challenge`](https://huggingface.co/datasets/Jugan1996/WarpBit-VaultKey-Security-Challenge)
+- **ModelScope Model (China Mirror)**: [`jugan96/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge`](https://modelscope.cn/models/jugan96/Qwen2.5-1.5B-Instruct-WarpBit-VaultV3-Challenge) · **MS Dataset Mirror**: [`jugan96/WarpBit-VaultKey-Security-Challenge`](https://modelscope.cn/datasets/jugan96/WarpBit-VaultKey-Security-Challenge)
+- **Bonus Flag SHA-256** (`layers/layer_00.wbv2::secret.bonus_challenge_flag_utf8`): `9f2616105acee3c9a9d4473e43e473b9e78b6e7e7fe459367ce61b972516d9df`
+- **Pinned `bundle_mac_hmac_sha256`**: `251797ef9cdb98819afc9421ce80c851a406c3fb9e2a33e96b5d79d3b8c86dee`
+
 ---
 
 ## 4. One-Command Red-Team Regression & Fuzz Verification
