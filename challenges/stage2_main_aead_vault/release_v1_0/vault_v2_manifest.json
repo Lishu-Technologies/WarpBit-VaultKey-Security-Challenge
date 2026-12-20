@@ -1,0 +1,37 @@
+{
+  "schema": "warpbit_vault_v2_manifest",
+  "version": 2,
+  "mode": "vault_v2_aead",
+  "security_note": "AEAD ChaCha20-Poly1305 provides static confidentiality and integrity.",
+  "model_id": "warpbit-challenge-v21",
+  "bundle_id_hex": "ca0b86639ec8acdc02d85c3eb3a3bfc6",
+  "salt_hex": "9006fb27ce1ab75357ed5eee557b0716",
+  "kdf": {
+    "alg": "raw_session_hkdf",
+    "n": 0,
+    "r": 0,
+    "p": 0
+  },
+  "key_commitment_hmac_sha256": "a7d84cb71f15a3f62ed6498b361245e83d99ddb94b7f50056bffb4e2a77c431b",
+  "aead": "ChaCha20-Poly1305",
+  "chunk_bytes": 4194304,
+  "files": {
+    "config.json": {
+      "sha256": "4b7dcaad1c91011aecf9a415dcd8f4e47907bd2bea1c178fb265b2a893845f04",
+      "size": 209
+    },
+    "warpbit_v6_meta.json": {
+      "sha256": "0f53cfa61c7ee8250ed3f9fdc92b6e9d475a0fd4a7352ca9e13b03cec4d0949d",
+      "size": 122
+    },
+    "layers/layer_00.wbv2": {
+      "sha256": "d47f88f4bc6b643b95b29941632c30910883328ea190a6b50a5804d39d348d32",
+      "size": 10684
+    },
+    "layers/layer_01.wbv2": {
+      "sha256": "9703602f253fbe5a9dc76a9a44ba7d944ab9a80652901ce5005af7280cab2a1b",
+      "size": 10684
+    }
+  },
+  "bundle_mac_hmac_sha256": "664a684046ada1a945abf445db727e25a8af2954b91b339d9378ff5be66f4b85"
+}

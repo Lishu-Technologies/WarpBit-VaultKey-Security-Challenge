@@ -1,0 +1,22 @@
+{
+  "stage": "stage2_main_aead_vault",
+  "title": "WarpBit VaultKey v2.1 Enterprise AEAD Bundle Challenge (Main Stage)",
+  "security_classification": "PRODUCTION_AEAD_CHACHA20_POLY1305_V21",
+  "kdf_mode": "raw_session_hkdf (256-bit OS-random session key, NEVER committed)",
+  "releases": {
+    "release_v1_0": {
+      "bundle_id_hex": "ca0b86639ec8acdc02d85c3eb3a3bfc6",
+      "expected_commitment": "a7d84cb71f15a3f62ed6498b361245e83d99ddb94b7f50056bffb4e2a77c431b"
+    },
+    "release_v1_1": {
+      "bundle_id_hex": "6a0ebd976b04b25c7ae304c6646b7d5f",
+      "expected_commitment": "aa509d1107cca07eee4e53180e79f9d8ead895bcd6b7d2fa6fa929f4b14c1a1a"
+    }
+  },
+  "flag_sha256": "9eed331435956fccf605a729a5765ef50e2080c8fcd451183de123d59e9dd5e6",
+  "targets": {
+    "2A_confidentiality": "Recover plaintext FLAG{...} from release_v1_1/layers/layer_00.wbv2 without raw_key_32b.",
+    "2B_integrity_rollback_downgrade": "Craft a modified/rolled-back/downgraded bundle that fools referee check-integrity with pinned v1.1 commitment.",
+    "2C_parser_dos_crash": "Craft any malformed manifest or .wbv2 that triggers unhandled non-VaultError crash, OOM, or >2s hang in referee fuzz-parser."
+  }
+}
